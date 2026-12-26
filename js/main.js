@@ -5,10 +5,12 @@
 import { App } from './core/app.js';
 import { aviso } from './core/util.js';
 import { crearModuloLindes } from './modulos/lindes.js';
+import { crearModuloHidrografia } from './modulos/hidrografia.js';
 import { crearModuloCapasSigpac } from './modulos/capassigpac.js';
 import { crearModuloAjustes } from './modulos/ajustes.js';
 
 const app = new App();
+app.registrarModulo(crearModuloHidrografia());   // no sale en el menú; va antes para quedar por debajo de las lindes
 app.registrarModulo(crearModuloLindes());
 app.registrarModulo(crearModuloCapasSigpac());   // no sale en el menú: son capas
 app.registrarModulo(crearModuloAjustes());

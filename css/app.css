@@ -207,3 +207,4 @@ a.boton { display: flex; align-items: center; justify-content: center; flex: 1 1
 .puntos { font: 15px/1.5 ui-monospace, monospace; margin: 6px 0; }
 .etiqueta.zona { padding: 0 5px; font-size: 12px; font-weight: 700; color: #fff; border-color: #fff8; background: #0009; }
 #infoMapa { top: calc(var(--alto-barra) + env(safe-area-inset-top) + 44px); }
+.etiqueta.agua { padding: 0 5px; font-size: 12px; font-weight: 700; font-style: italic; color: #a8e1ff; border-color: transparent; background: #0147; }

@@ -56,6 +56,8 @@ export class App {
     for (const m of this.modulos) await m.iniciar?.(this);
     this.construirMenuModos();
     this.construirMenuCapas();
+    // Los créditos del mapa se despliegan solos al añadir capas: se vuelven a plegar (botón ⓘ)
+    map.once('idle', () => map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
     guardarMapas(meta);           // sin esperar: baja por detrás mientras se usa la app
   }
 
