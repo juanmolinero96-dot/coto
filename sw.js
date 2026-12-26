@@ -4,7 +4,7 @@
 //   - Las teselas del mapa se guardan en su propia caché
 //  Al publicar cambios en la app, sube el número de VERSION.
 // ============================================================
-const VERSION = '0.3.0'; // sube con cada versión publicada (igual que VERSION_APP)
+const VERSION = '0.3.1'; // sube con cada versión publicada (igual que VERSION_APP)
 const CACHE_APP = 'coto-app-' + VERSION;
 const CACHE_TESELAS = 'coto-teselas';
 

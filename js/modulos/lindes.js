@@ -12,7 +12,7 @@ import { areaHa, anillo, caja, centro, dentroDe, distanciaM, insertarVertice, al
 import { parcelaEnPunto, parcelaPorNumero, esPublica, terrenoEn, provincias, municipios } from '../core/visorsigpac.js';
 import { juntarParcelas } from '../core/juntar.js';
 import { haDe, juntarZonas, zonaEn, ponerAlDia } from '../core/zonas.js';
-import { LINDES } from '../datosiniciales.js';
+import { LINDES, CORRECCION } from '../datosiniciales.js';
 import { exportarExcel, copiaSeguridad } from '../core/exportar.js';
 
 const ELEGIR = 'Elegir parcelas', BUSCAR = 'Polígono y parcela', JUNTAR = 'Así queda la linde', RETOCAR = 'Retocar la linde';
@@ -46,6 +46,7 @@ export function crearModuloLindes() {
     app = a; map = a.map;
     // Solo en un aparato sin estrenar: si ya hubo lindes (aunque se borraran) o hay parcelas a medias, no se toca nada
     if (!(await db.todoCrudo()).some(r => r.tipo === 'linde' || r.id === 'ajuste:borrador')) await db.guardarVarios(LINDES.map(obj => ({ tipo: 'linde', obj: { ...obj } })));
+    await corregir();
     lindes = await db.todos('linde');
     zonas = await db.todos('zona');
     await alDia();
@@ -103,6 +104,29 @@ export function crearModuloLindes() {
   function verEtiquetas() {
     const cerca = map.getZoom() >= ZOOM_NOMBRES && verZonas && zonas.length > 0;
     for (const { clase, m } of etiquetas) m.getElement().style.display = (clase === 'zona' ? cerca : verCoto && !cerca) ? '' : 'none';
+  }
+  /** Quita las parcelas publicadas por error de lo que ya haya en este aparato. Los nombres y lo demás no se tocan. */
+  async function corregir() {
+    if (await db.ajuste('correccion', 0) >= CORRECCION.numero) return;
+    const sobra = p => CORRECCION.fuera.includes(p.ref), claves = ps => ps.map(p => p.ref).sort().join();
+    const cambios = [];
+    for (const l of await db.todos('linde')) {
+      const fuera = (l.parcelas || []).filter(sobra), quedan = (l.parcelas || []).filter(p => !sobra(p));
+      if (!fuera.length || !quedan.length) continue;
+      const buena = !l.retocada && LINDES.find(o => claves(o.parcelas) === claves(quedan));
+      cambios.push({ tipo: 'linde', obj: { ...l, parcelas: quedan, coords: buena ? buena.coords : recortar(l.coords, fuera) } });
+    }
+    const borrador = await db.ajuste('borrador');
+    if (borrador?.parcelas.some(sobra)) cambios.push({ tipo: 'ajuste', obj: { id: 'ajuste:borrador', valor: { ...borrador, parcelas: borrador.parcelas.filter(p => !sobra(p)) } } });
+    cambios.push({ tipo: 'ajuste', obj: { id: 'ajuste:correccion', valor: CORRECCION.numero } });
+    await db.guardarVarios(cambios);
+  }
+  /** Lo que queda de una linde al quitarle unas parcelas (con 1 m de más, para no dejar hilos en el borde). */
+  function recortar(coords, parcelas) {
+    let queda = poligono(coords);
+    for (const c of parcelas.flatMap(p => p.contornos)) queda = turf.difference(turf.featureCollection([queda, turf.buffer(poligono(c), 0.001, { units: 'kilometers' })])) || queda;
+    const trozos = queda.geometry.type === 'Polygon' ? [queda.geometry.coordinates] : queda.geometry.coordinates;
+    return trozos.map(t => t[0].slice(0, -1)).sort((a, b) => areaHa(b) - areaHa(a))[0];
   }
   /** Una zona por cada parcela del coto, después de cualquier cambio en las lindes. */
   async function alDia() {
