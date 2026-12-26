@@ -12,6 +12,7 @@ import { areaHa, anillo, caja, centro, dentroDe, distanciaM, insertarVertice, al
 import { parcelaEnPunto, parcelaPorNumero, esPublica, terrenoEn, provincias, municipios } from '../core/visorsigpac.js';
 import { juntarParcelas } from '../core/juntar.js';
 import { haDe, juntarZonas, zonaEn, ponerAlDia } from '../core/zonas.js';
+import { LINDES } from '../datosiniciales.js';
 import { exportarExcel, copiaSeguridad } from '../core/exportar.js';
 
 const ELEGIR = 'Elegir parcelas', BUSCAR = 'Polígono y parcela', JUNTAR = 'Así queda la linde', RETOCAR = 'Retocar la linde';
@@ -43,6 +44,8 @@ export function crearModuloLindes() {
 
   async function iniciar(a) {
     app = a; map = a.map;
+    // Solo en un aparato sin estrenar: si ya hubo lindes (aunque se borraran) o hay parcelas a medias, no se toca nada
+    if (!(await db.todoCrudo()).some(r => r.tipo === 'linde' || r.id === 'ajuste:borrador')) await db.guardarVarios(LINDES.map(obj => ({ tipo: 'linde', obj: { ...obj } })));
     lindes = await db.todos('linde');
     zonas = await db.todos('zona');
     await alDia();
