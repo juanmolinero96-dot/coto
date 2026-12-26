@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Coto</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono-192.png">
+  <link rel="stylesheet" href="lib/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Barra superior: menú (izquierda) y capas (derecha) -->
+  <header id="barra">
+    <button id="btnMenu" aria-label="Menú de modos">☰ <span id="modoActual">Mapa</span></button>
+    <button id="btnCapas" aria-label="Capas">Capas ▾</button>
+  </header>
+
+  <nav id="menuModos" class="desplegable izq oculto"></nav>
+  <div id="menuCapas" class="desplegable der oculto"></div>
+
+  <!-- El mapa ocupa toda la pantalla -->
+  <div id="mapa"></div>
+
+  <!-- Botones flotantes y estado del GPS -->
+  <button id="btnCentrar" class="fab" aria-label="Centrar en mi posición">◎</button>
+  <div id="infoGps" class="chip">GPS: buscando…</div>
+
+  <!-- Panel plegable de herramientas del modo activo -->
+  <section id="panel" class="oculto">
+    <div class="panel-cab">
+      <button id="btnAtras" class="peq oculto" aria-label="Volver a la pantalla anterior">← Atrás</button>
+      <strong id="panelTitulo"></strong>
+      <button id="btnPlegar" class="peq">▾ Ocultar</button>
+      <button id="btnCerrarPanel" class="peq" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="panelCuerpo"></div>
+  </section>
+  <button id="pestanaPanel" class="oculto"></button>
+
+  <div id="aviso" class="toast oculto"></div>
+  <dialog id="dialogo"></dialog>
+
+  <!-- Librerías incluidas en local (funcionan sin internet) -->
+  <script src="lib/maplibre-gl.js"></script>
+  <script src="lib/turf.min.js"></script>
+  <script src="lib/xlsx.full.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

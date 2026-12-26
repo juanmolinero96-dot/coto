@@ -1,0 +1,208 @@
+/* ============================================================
+   Estilos de la app — pensados para el campo:
+   alto contraste, botones grandes, legible al sol.
+   ============================================================ */
+:root {
+  --negro: #111;
+  --gris: #2a2a2a;
+  --gris2: #3a3a3a;
+  --blanco: #fff;
+  --amarillo: #ffd400;
+  --verde: #2e7d32;
+  --rojo: #c62828;
+  --cian: #00e5ff;
+  --alto-barra: 52px;
+  --toque: 52px; /* tamaño mínimo de un botón */
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: var(--negro); color: var(--blanco);
+  font: 17px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, select {
+  font: inherit; color: inherit;
+}
+button {
+  min-height: var(--toque); padding: 0 16px; border: 2px solid var(--blanco);
+  border-radius: 10px; background: var(--gris); font-weight: 700; cursor: pointer;
+}
+button:active { transform: scale(0.97); }
+button.prim { background: var(--amarillo); color: var(--negro); border-color: var(--amarillo); }
+button.ok { background: var(--verde); border-color: var(--verde); }
+button.peligro { background: var(--rojo); border-color: var(--rojo); }
+button.peq { min-height: 40px; padding: 0 10px; font-size: 15px; }
+button.activo { background: var(--cian); color: var(--negro); border-color: var(--cian); }
+button:disabled { opacity: .4; }
+input, select {
+  min-height: 48px; width: 100%; padding: 6px 10px; border-radius: 8px;
+  border: 2px solid #888; background: #000; font-size: 18px;
+}
+input[type=checkbox] { width: 28px; min-height: 28px; height: 28px; accent-color: var(--amarillo); }
+input[type=range] { padding: 0; min-height: 36px; border: 0; background: transparent; accent-color: var(--amarillo); }
+label { display: block; font-weight: 600; margin: 8px 0 4px; }
+.oculto { display: none !important; }
+
+/* ---------- Barra superior ---------- */
+#barra {
+  position: fixed; z-index: 20; top: 0; left: 0; right: 0;
+  height: calc(var(--alto-barra) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 6px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--negro); border-bottom: 2px solid var(--amarillo);
+}
+#barra button { min-height: 42px; border-color: var(--amarillo); background: var(--negro); }
+#modoActual { color: var(--amarillo); }
+
+/* ---------- Menús desplegables ---------- */
+.desplegable {
+  position: fixed; z-index: 25; top: calc(var(--alto-barra) + env(safe-area-inset-top) + 4px);
+  max-height: calc(100% - var(--alto-barra) - 20px); overflow-y: auto;
+  width: min(360px, calc(100% - 12px)); padding: 8px;
+  background: var(--negro); border: 2px solid var(--amarillo); border-radius: 12px;
+  box-shadow: 0 6px 24px #000a;
+}
+.desplegable.izq { left: 6px; }
+.desplegable.der { right: 6px; }
+.desplegable .item-modo {
+  display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0;
+  text-align: left; font-size: 18px;
+}
+.desplegable .item-modo .ico { font-size: 24px; width: 32px; text-align: center; }
+.capa { padding: 8px 4px; border-bottom: 1px solid var(--gris2); }
+.capa:last-child { border-bottom: 0; }
+/* Apartado del menú «Capas» con varias capas dentro (LiDAR) */
+.grupo-capas { padding: 8px 0 0 10px; border-left: 4px solid var(--amarillo); border-bottom: 1px solid var(--gris2); }
+.grupo-capas h3 { margin: 0; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; font-size: 14px; }
+.leyenda i { display: inline-block; width: 14px; height: 14px; margin: 0 5px -2px 0; border: 1px solid #000; }
+.capa .fila { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.capa .opac { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #ccc; }
+
+/* ---------- Mapa ---------- */
+#mapa { position: fixed; inset: 0; top: calc(var(--alto-barra) + env(safe-area-inset-top)); }
+.maplibregl-ctrl-attrib { font-size: 11px; }
+
+.fab {
+  position: fixed; z-index: 15; left: 12px; bottom: calc(44px + env(safe-area-inset-bottom));
+  width: 60px; height: 60px; padding: 0; border-radius: 50%;
+  font-size: 30px; background: var(--negro); border: 3px solid var(--amarillo); color: var(--amarillo);
+}
+.fab.siguiendo { background: var(--amarillo); color: var(--negro); }
+body.panel-abierto .fab { bottom: calc(var(--panel-real, 45vh) + 16px); }
+body:has(#pestanaPanel:not(.oculto)) .fab { bottom: calc(46px + env(safe-area-inset-bottom)); }
+
+.chip {
+  position: fixed; z-index: 15; left: 8px; top: calc(var(--alto-barra) + env(safe-area-inset-top) + 8px);
+  padding: 4px 10px; border-radius: 16px; font-size: 14px; font-weight: 700;
+  background: #000c; border: 1px solid #888;
+}
+
+/* Brújula (arriba a la derecha): gira con el mapa; tocarla pone el norte arriba */
+.brujula button {
+  width: 52px; height: 52px; min-height: 52px; padding: 0; border-radius: 50%;
+  background: #000c; border: 3px solid var(--amarillo); display: grid; place-items: center;
+}
+.maplibregl-ctrl-top-right .brujula { margin: 8px 8px 0 0; }
+
+/* Etiquetas de parcela sobre el mapa */
+.etiqueta {
+  padding: 2px 8px; border-radius: 6px; font-size: 14px; font-weight: 800; white-space: nowrap;
+  background: #000b; color: var(--amarillo); border: 1px solid var(--amarillo); pointer-events: none;
+}
+/* Vértices arrastrables al editar una parcela */
+.vertice {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--cian); border: 3px solid var(--negro); box-shadow: 0 0 0 2px var(--cian);
+}
+
+/* Marca «+» en mitad de un lado: añade un punto */
+.vertice.mas { width: 24px; height: 24px; line-height: 17px; text-align: center; font-size: 18px; font-weight: 800; background: #fff; color: #000; box-shadow: none; cursor: pointer; }
+
+/* ---------- Panel de herramientas (hoja inferior) ---------- */
+/* El panel (y su franja plegada) va SIEMPRE por encima del semáforo (z-index 19) */
+#panel {
+  position: fixed; z-index: 22; left: 0; right: 0; bottom: 0;
+  max-height: var(--alto-panel, 45vh); display: flex; flex-direction: column;
+  background: var(--negro); border-top: 3px solid var(--amarillo);
+  border-radius: 14px 14px 0 0; padding-bottom: env(safe-area-inset-bottom);
+}
+.panel-cab {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--gris2);
+}
+.panel-cab strong { flex: 1; font-size: 19px; color: var(--amarillo); }
+#panelCuerpo { overflow-y: auto; padding: 10px 12px 16px; }
+/* Panel plegado: franja mínima abajo, de lado a lado; un toque lo vuelve a subir */
+#pestanaPanel {
+  position: fixed; z-index: 22; left: 0; right: 0; bottom: 0;
+  min-height: 34px; padding: 4px 12px calc(4px + env(safe-area-inset-bottom));
+  border: 0; border-top: 3px solid var(--amarillo); border-radius: 12px 12px 0 0;
+  background: #000d; color: var(--amarillo); font-size: 15px; font-weight: 800;
+}
+.panel-cab strong { cursor: pointer; }
+.panel-cab strong::after { content: ' ▾'; font-size: 14px; }
+label.fila-rango { display: flex; align-items: center; gap: 10px; }
+label.fila-rango input { flex: 1; }
+
+/* Bloques reutilizables dentro del panel */
+.botones { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.botones > button { flex: 1 1 140px; }
+.tarjeta {
+  border: 2px solid var(--gris2); border-radius: 10px; padding: 10px; margin: 8px 0; background: #1a1a1a;
+}
+.tarjeta.sel { border-color: var(--cian); }
+.tarjeta h3 { margin: 0 0 4px; font-size: 18px; }
+.dato { color: #ccc; font-size: 15px; }
+.ayuda { color: #ddd; background: #222; border-left: 4px solid var(--amarillo); padding: 8px 10px; margin: 8px 0; border-radius: 4px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.linea-fila {
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 6px; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid var(--gris2);
+}
+.linea-fila.sel { background: #00e5ff22; }
+.linea-fila .num { font-weight: 800; text-align: center; }
+.desp { display: flex; align-items: center; gap: 4px; }
+.desp button { min-height: 40px; min-width: 40px; padding: 0 6px; }
+.desp span { min-width: 54px; text-align: center; font-weight: 700; }
+
+.etiqueta.sector { color: #fff; border-color: #ffab00; font-size: 13px; }
+.etiqueta.arriba { transform: translateY(-28px); }
+.vertice.mover { background: #ff4081; box-shadow: 0 0 0 2px #ff4081; width: 30px; height: 30px; }
+.desp.grande { justify-content: space-between; margin: 4px 0; }
+.desp.grande button { flex: 1; min-height: 52px; font-size: 17px; }
+.desp.grande span { min-width: 80px; font-size: 18px; }
+/* Ventanita con lo que hay en un punto */
+.popup-mapa .maplibregl-popup-content { background: #111; color: #fff; border: 2px solid var(--amarillo); border-radius: 10px; padding: 10px 28px 10px 12px; font-size: 15px; }
+.popup-mapa .maplibregl-popup-tip { border-top-color: var(--amarillo); border-bottom-color: var(--amarillo); }
+.popup-mapa .maplibregl-popup-close-button { color: #fff; font-size: 22px; }
+
+/* ---------- Avisos y diálogos ---------- */
+.toast {
+  position: fixed; z-index: 40; left: 50%; transform: translateX(-50%);
+  top: calc(var(--alto-barra) + env(safe-area-inset-top) + 12px);
+  max-width: calc(100% - 24px); padding: 10px 16px; border-radius: 10px;
+  background: var(--amarillo); color: var(--negro); font-weight: 800; box-shadow: 0 4px 16px #000a;
+}
+dialog {
+  width: min(460px, calc(100% - 24px)); max-height: 85vh; overflow-y: auto;
+  padding: 16px; border: 3px solid var(--amarillo); border-radius: 14px;
+  background: var(--negro); color: var(--blanco);
+}
+dialog::backdrop { background: #000b; }
+dialog h2 { margin: 0 0 8px; color: var(--amarillo); font-size: 20px; }
+.progreso { height: 18px; border-radius: 9px; background: var(--gris2); overflow: hidden; margin: 8px 0; }
+.progreso > div { height: 100%; width: 0; background: var(--amarillo); transition: width .2s; }
+
+#btnMenu { min-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Los avisos no tapan los toques en el mapa */
+.toast { pointer-events: none; }
+
+/* Lista corta de parcelas elegidas: una por fila */
+.fila-parcela { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--gris2); }
+.fila-parcela > div { flex: 1; }
+.total { font-size: 20px; margin: 6px 0; }
+.total b { color: var(--amarillo); }
+a.boton { display: flex; align-items: center; justify-content: center; flex: 1 1 140px; min-height: var(--toque); padding: 0 16px; border: 2px solid #fff; border-radius: 10px; color: #fff; font-weight: 700; text-decoration: none; text-align: center; }
+.puntos { font: 15px/1.5 ui-monospace, monospace; margin: 6px 0; }
+.etiqueta.zona { padding: 0 5px; font-size: 12px; font-weight: 700; color: #fff; border-color: #fff8; background: #0009; }
