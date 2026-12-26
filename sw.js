@@ -4,7 +4,7 @@
 //   - Las teselas del mapa se guardan en su propia caché
 //  Al publicar cambios en la app, sube el número de VERSION.
 // ============================================================
-const VERSION = '0.2.1'; // sube con cada versión publicada (igual que VERSION_APP)
+const VERSION = '0.3.0'; // sube con cada versión publicada (igual que VERSION_APP)
 const CACHE_APP = 'coto-app-' + VERSION;
 const CACHE_TESELAS = 'coto-teselas';
 
@@ -12,9 +12,9 @@ const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'lib/maplibre-gl.js', 'lib/maplibre-gl.css', 'lib/turf.min.js', 'lib/xlsx.full.min.js',
   'js/main.js', 'js/datosiniciales.js', 'js/core/app.js', 'js/core/db.js', 'js/core/exportar.js', 'js/core/geo.js', 'js/core/gps.js',
-  'js/core/juntar.js', 'js/core/mapa.js', 'js/core/util.js', 'js/core/version.js', 'js/core/visorsigpac.js', 'js/core/zonas.js',
+  'js/core/juntar.js', 'js/core/mapa.js', 'js/core/sinred.js', 'js/core/util.js', 'js/core/version.js', 'js/core/visorsigpac.js', 'js/core/zonas.js',
   'js/modulos/ajustes.js', 'js/modulos/capassigpac.js', 'js/modulos/lindes.js',
-  'mapas/mapas.json', 'iconos/icono-192.png', 'iconos/icono-512.png',
+  'mapas/mapas.json', 'mapas/coto/lista.json', 'iconos/icono-192.png', 'iconos/icono-512.png',
 ];
 
 self.addEventListener('install', e => {

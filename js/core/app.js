@@ -10,6 +10,7 @@
 //    - geometría para GeoJSON/KML              → geojson()
 //  Así se pueden añadir módulos nuevos sin tocar los existentes.
 // ============================================================
+import { guardarMapas } from './sinred.js';
 import { $, prefs, contadorDialogos } from './util.js';
 import { crearMapa } from './mapa.js';
 import { GPS } from './gps.js';
@@ -55,6 +56,7 @@ export class App {
     for (const m of this.modulos) await m.iniciar?.(this);
     this.construirMenuModos();
     this.construirMenuCapas();
+    guardarMapas(meta);           // sin esperar: baja por detrás mientras se usa la app
   }
 
   // ---------- Módulos ----------

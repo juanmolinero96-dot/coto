@@ -206,3 +206,4 @@ dialog h2 { margin: 0 0 8px; color: var(--amarillo); font-size: 20px; }
 a.boton { display: flex; align-items: center; justify-content: center; flex: 1 1 140px; min-height: var(--toque); padding: 0 16px; border: 2px solid #fff; border-radius: 10px; color: #fff; font-weight: 700; text-decoration: none; text-align: center; }
 .puntos { font: 15px/1.5 ui-monospace, monospace; margin: 6px 0; }
 .etiqueta.zona { padding: 0 5px; font-size: 12px; font-weight: 700; color: #fff; border-color: #fff8; background: #0009; }
+#infoMapa { top: calc(var(--alto-barra) + env(safe-area-inset-top) + 44px); }
